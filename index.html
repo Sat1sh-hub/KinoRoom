@@ -1,0 +1,951 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KinoRoom</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#0a0b10;--p:#12141c;--p2:#1a1d29;--b:#262a3a;--t:#f2f3f7;--m:#8a8fa3;--a:#6c5ce7;--g:#19c69a;--y:#f5a524;--r:#ef4444;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--t);font:14px/1.5 Inter,system-ui,sans-serif;min-height:100%}
+h1,h2,h3,h4{font-family:'Plus Jakarta Sans',Inter,sans-serif;margin:0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.1;letter-spacing:-.02em;font-weight:800}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px}.mu{color:var(--m)}.sm{font-size:12px}.sp{flex:1}
+.top{display:flex;align-items:center;gap:12px;padding:12px 24px;border-bottom:1px solid var(--b);background:var(--p);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:600 18px 'Plus Jakarta Sans',sans-serif}
+.lg{width:34px;height:34px;border-radius:9px;background:#22254a;color:var(--a);display:grid;place-items:center}
+.pill{font-size:11px;font-weight:600;padding:3px 10px;border:1px solid var(--a);color:#a79cff;border-radius:99px;white-space:nowrap}
+.pill.g{border-color:var(--g);color:var(--g)}.pill.y{border-color:var(--y);color:var(--y)}.pill.r{border-color:var(--r);color:#ff6b6b}
+.btn{font:500 14px Inter,sans-serif;color:var(--t);background:var(--p2);border:1px solid var(--b);border-radius:10px;padding:9px 16px;cursor:pointer}
+.btn:hover{border-color:#3a4058}.btn.pri{background:var(--a);border-color:var(--a);box-shadow:0 4px 18px #6c5ce755}.btn.dan{border-color:#7f2a2a;color:#ff6b6b;background:#2a1215}
+.btn:disabled{opacity:.4;cursor:not-allowed}.btn.sm{padding:6px 12px;font-size:12px}
+.ib{background:none;border:0;color:var(--t);font-size:16px;cursor:pointer;padding:4px 6px}.ib:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:2px solid #a79cff;outline-offset:2px}
+input{font:inherit;color:var(--t);background:var(--bg);border:1px solid var(--b);border-radius:10px;padding:10px 12px;min-width:0}
+.v{display:none;padding:28px 24px;max-width:1280px;margin:0 auto}.v.on{display:block}
+.card{background:var(--p);border:1px solid var(--b);border-radius:18px;padding:22px}
+.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;min-height:70vh}
+.hero p{max-width:460px;margin:16px 0 22px}hr{border:0;border-top:1px solid var(--b);margin:16px 0}
+.ft{background:var(--p2);border-radius:12px;padding:14px 16px;margin-top:12px}.ft b{display:block}
+.ft.hl{background:#1c1a3a;border:1px solid var(--a);margin:0}
+.join{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;min-height:68vh}
+.prev{aspect-ratio:4/3;border-radius:24px;background:linear-gradient(135deg,#1b2140,#0e1019);border:1px solid var(--b);display:grid;place-items:center;position:relative;overflow:hidden}
+.prev video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.av{width:96px;height:96px;height:96px;border-radius:50%;background:var(--a);display:grid;place-items:center;font:600 32px 'Plus Jakarta Sans',sans-serif}
+.prev .row{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:#0d0e15cc;padding:6px;border-radius:14px}
+.fcard{border:1.5px solid var(--g);border-radius:18px;padding:22px;background:var(--p)}.fcard.er{border-color:var(--y)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}.stats>div{background:var(--p2);border-radius:10px;padding:10px 12px}
+.stats small{display:block;color:var(--m);font-size:11px}.stats b{font-size:13px}
+.hg{display:grid;grid-template-columns:1fr 340px;gap:28px;align-items:start}
+.wi{display:flex;align-items:center;justify-content:space-between;background:var(--p2);border-radius:12px;padding:12px 14px;margin-top:8px}
+.rg{display:grid;grid-template-columns:1fr 340px;gap:20px}.rt{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stage{position:relative;aspect-ratio:16/9;background:#000;border:1px solid var(--b);border-radius:18px;overflow:hidden}
+.stage video{width:100%;height:100%;object-fit:contain;display:block}
+.badge{position:absolute;top:12px;left:12px;background:#0d0e15cc;padding:6px 12px;border-radius:99px;z-index:2;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .32s ease}
+.empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--m);background:#07080c;z-index:1}
+.empty.off{background:#07080cf0;z-index:3}
+.ctl{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 10px;background:linear-gradient(transparent,#000d);z-index:2;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .32s ease}
+.bar{height:6px;background:#ffffff33;border-radius:9px;cursor:pointer;margin-bottom:8px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--a)}
+.rb{display:flex;align-items:center;gap:8px;margin-top:12px;background:var(--p);border:1px solid var(--b);border-radius:14px;padding:12px 16px;flex-wrap:wrap}
+.rx{background:var(--p2);border:1px solid var(--b);border-radius:99px;width:38px;height:38px;font-size:17px;cursor:pointer}
+#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:4}
+.fl{position:absolute;bottom:60px;font-size:30px;animation:up 2.4s ease-out forwards}
+@keyframes up{to{transform:translateY(-260px);opacity:0}}@media(prefers-reduced-motion:reduce){.fl{animation-duration:.01s}}
+.side2{background:var(--p);border:1px solid var(--b);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 100px);min-height:520px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--p2);border:1px solid var(--b);border-radius:12px;height:92px;position:relative;display:grid;place-items:center;overflow:hidden}
+.tile.h{border:2px solid var(--g)}.tile .av{width:44px;height:44px;font-size:15px}.tile video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tile video.self{transform:scaleX(-1)}
+.tile .hname{position:absolute;left:6px;right:6px;bottom:6px;background:#0d0e15dd;color:var(--t);border-radius:6px;padding:3px 8px;font-size:11px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .15s ease;pointer-events:none;z-index:4}
+.tile:hover .hname{opacity:1}
+.tmute{position:absolute;top:6px;right:6px;background:#0d0e15cc;border-radius:99px;padding:2px 6px;font-size:11px;z-index:2;pointer-events:none}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--g);align-self:center}
+.tabs{display:flex;gap:6px}.tab{flex:1;font:500 13px Inter,sans-serif;padding:8px;border-radius:9px;border:0;background:none;color:var(--m);cursor:pointer}.tab.on{background:var(--a);color:#fff}
+.pane{flex:1;display:flex;flex-direction:column;gap:8px;min-height:0}#msgs,#health{overflow:auto;flex:1}
+.msg{background:var(--p2);border-radius:10px;padding:9px 12px;margin-bottom:8px}.msg b{color:#a79cff;font-size:13px}.msg span{color:var(--m);font-size:11px;margin-left:6px}
+.ec{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:24px}
+.ec .card{border:1.5px solid var(--y);display:flex;flex-direction:column;gap:14px;min-height:300px}.ec .card.r{border-color:var(--r)}
+.ec h3{font-weight:500;font-size:20px}.ec .code{margin-top:auto;background:var(--p2);padding:10px 12px;border-radius:10px}
+#fsw:fullscreen,#fsw.fs-on{background:#000;position:relative;width:100%;height:100%;overflow:hidden}
+#fsw.fs-on{position:fixed;inset:0;width:100vw;height:100vh;z-index:9990}
+#fsw:fullscreen .stage,#fsw.fs-on .stage{aspect-ratio:auto;border-radius:0;border:1px solid #262a3a66}
+#strip:empty{display:none}
+#fsw:fullscreen #strip,#fsw.fs-on #strip{position:fixed;inset:0;pointer-events:none;z-index:20}
+.mv{position:absolute;top:10px;right:10px;z-index:10;display:none;background:#0d0e15cc;border:1px solid var(--b);border-radius:8px;cursor:move;transition:transform .38s cubic-bezier(.22,1,.36,1),opacity .32s ease}
+.mv+.mv{right:52px;cursor:pointer}
+#fsw:fullscreen .mv,#fsw.fs-on .mv{display:block}
+.rh{position:absolute;z-index:14;display:none;touch-action:none}
+#fsw:fullscreen .rh,#fsw.fs-on .rh{display:block}
+.rh.n,.rh.s{left:18px;right:18px;height:12px;cursor:ns-resize}.rh.n{top:0}.rh.s{bottom:0}
+.rh.e,.rh.w{top:18px;bottom:18px;width:12px;cursor:ew-resize}.rh.e{right:0}.rh.w{left:0}
+.rh.ne,.rh.nw,.rh.se,.rh.sw{width:18px;height:18px;background:transparent}
+.rh.ne{top:0;right:0;cursor:nesw-resize;border-radius:0 0 0 8px}.rh.nw{top:0;left:0;cursor:nwse-resize;border-radius:0 0 8px 0}.rh.se{bottom:0;right:0;cursor:nwse-resize;border-radius:8px 0 0 0}.rh.sw{bottom:0;left:0;cursor:nesw-resize;border-radius:0 8px 0 0}
+.tile.flt{cursor:move;touch-action:none;user-select:none;box-shadow:0 10px 32px #000c;pointer-events:auto;border:1px solid #ffffff33}
+.tile.flt.h{border:2px solid var(--g)}
+.tile.flt>.rh{z-index:35}
+.tiles.fs{display:block;padding:0;background:transparent;border:0;overflow:visible}
+#fsw.is-dragging iframe{pointer-events:none!important}
+/* Fullscreen auto-hide state: only slide down/hide playback controls & player overlays; member tiles and resize handles stay active */
+#fsw:fullscreen.ui-hidden .ctl,#fsw.fs-on.ui-hidden .ctl{transform:translateY(105%);opacity:0;pointer-events:none}
+#fsw:fullscreen.ui-hidden .badge,
+#fsw:fullscreen.ui-hidden .mv,
+#fsw.fs-on.ui-hidden .badge,
+#fsw.fs-on.ui-hidden .mv{transform:translateY(-140%);opacity:0;pointer-events:none}
+.mwrap{position:fixed;inset:0;background:#07080ccc;display:grid;place-items:center;padding:20px;z-index:30}
+.mbox{width:min(460px,100%);box-shadow:0 20px 60px #000c}
+.smsg{text-align:center;color:var(--m);font-size:12px;margin:8px 0}
+.notice{background:#2a1215;border:1px solid #7f2a2a;color:#ffb4b4;border-radius:12px;padding:10px 14px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+@media(max-width:900px){.hero,.join,.hg,.rg{grid-template-columns:1fr}.side2{max-height:none}.stats{grid-template-columns:1fr}}
+</style></head><body>
+<header class="top"><div class="logo"><span class="lg">▦</span>KinoRoom</div><span class="pill" id="net" title="Connection mode">● P2P + SFU READY</span><span class="sp"></span><span id="cp" class="pill" hidden></span><button class="btn" data-a="edge">MVP Edge States</button><button class="btn" data-a="jp">Join via Link</button><button class="btn" data-a="home" id="hb" hidden>← Back Home</button></header>
+
+<main id="home" class="v on"><div id="origwarn" class="notice" hidden style="margin:16px 24px 0;display:block"><b>⚠ KinoRoom is open as a plain file / preview.</b> YouTube will refuse to play here (error 153) and friends on other devices cannot join. Run <b>start.bat</b> (Windows) or <b>start.command</b> (Mac) from the project folder, then open <b>http://localhost:8787</b>. Or use <i>Share a browser tab</i> — it works even from here.</div><div id="hnotice" class="notice" hidden><span id="hntxt"></span><button class="ib" data-a="clnotice" aria-label="Dismiss">✕</button></div><div class="hero"><div>
+<span class="pill">● PRIVATE MOVIE NIGHTS · NO UPLOAD LIBRARY</span><h1 style="margin-top:20px">Your movie night, everyone in one room.</h1>
+<p class="mu">Pick a video stored on your computer, share a private room link, and watch in real-time sync with voice, optional webcams, chat, and reactions.</p>
+<div class="card"><div class="row"><button class="btn pri" data-a="create">Create Private Room →</button><span class="mu sm">2–5 friends · Host controls playback</span></div><hr>
+<div class="row"><input id="hc" class="mono" placeholder="KINO-842-NV" style="flex:1" aria-label="Room code"><button class="btn" data-a="jh">Join Room</button></div></div></div>
+<div class="card"><div class="ft hl"><b class="mono" style="color:#a79cff;font-weight:500">THE HOST BRINGS THE VIDEO. THE APP BRINGS EVERYONE TOGETHER.</b>Stream directly from the host's device — friends never need their own copy of the file.</div>
+<div class="ft"><b>Private by default</b><span class="mu sm">Unique invite code + waiting room approval before anyone enters.</span></div>
+<div class="ft"><b>Local file streaming</b><span class="mu sm">Select MP4 / WebM from disk; file paths are never exposed to peers.</span></div>
+<div class="ft"><b>Real-time sync + voice</b><span class="mu sm">Host play, pause, and seek reach everyone live, alongside WebRTC voice and cam.</span></div></div></div></main>
+
+<main id="join" class="v"><div class="join"><div class="prev"><video id="pv" autoplay muted playsinline hidden></video><div class="av" id="pav">?</div><div class="row"><button class="btn sm" data-a="jmic" id="jm">🎙 Mic Off</button><button class="btn sm" data-a="jcam" id="jc">📷 Camera Off</button></div></div>
+<div class="card"><span class="pill r" id="jroom">ROOM READY</span><h2 style="font-size:28px;margin:14px 0 8px">Ready to join the screening?</h2>
+<p class="mu">You don't need the video file — the host streams the movie directly to this private room.</p>
+<label class="mu sm">Room code</label><input id="jcode" class="mono" style="width:100%;margin:4px 0 12px"><label class="mu sm">Display name</label><input id="jname" style="width:100%;margin:4px 0 14px" placeholder="Your name">
+<button class="btn pri" data-a="jgo">Join Screening Room →</button><p class="mu sm" id="jmsg">Host approval required · Audio &amp; webcam are optional</p></div></div></main>
+
+<main id="host" class="v"><div class="hg"><div><h2 style="font-size:28px">Select a local movie file to stream</h2><p class="mu">Your browser streams the movie directly to admitted friends. Nothing is uploaded to a library or server.</p>
+<input type="file" id="fi" accept="video/mp4,video/webm,video/quicktime,.mp4,.m4v,.webm,.mov,.mkv,.avi" hidden>
+<div class="fcard" id="fc"></div>
+<div class="row" style="margin-top:12px;flex-wrap:nowrap"><input id="vu" class="mono" style="flex:1" placeholder="Paste a YouTube link or direct video link (.mp4 .webm .m3u8)" aria-label="Video link"><button class="btn" data-a="url">Open Link</button></div>
+<div class="row" style="margin-top:10px"><button class="btn" data-a="screen">🖥 Share a browser tab / window (any website)</button><span class="mu sm">Plays anything you can open in a tab — everyone stays in sync live.</span></div>
+<details class="card mu sm" style="margin-top:12px;padding:12px"><summary style="cursor:pointer">Which video sources work? (tips)</summary><ul style="margin:10px 0 0 18px;line-height:1.7"><li><b>YouTube link</b> — played with the official player, time-synced with you (needs http(s) origin, see README).</li><li><b>Direct link</b> (.mp4 / .webm / .m3u8) — streamed to friends, or synced link-by-link if the server blocks capture.</li><li><b>Any other website</b> (Vimeo, Dailymotion, sports, anime sites…) — open it in a tab and use <i>Share a browser tab</i>. Tick “Share tab audio”.</li><li><b>Netflix / Prime / Hotstar / Disney+</b> use DRM — screen capture shows a black picture. Not supported.</li></ul></details>
+<p class="card mu sm" style="margin:16px 0;padding:14px">🛡 Authorized personal media only. KinoRoom streams encrypted WebRTC media tracks without bypassing DRM or storing files on servers.</p>
+<div class="row"><button class="btn pri" data-a="start" id="sb" disabled>Start Screening Room →</button><button class="btn" data-a="pick">Choose Another File</button></div></div>
+<div class="card"><h3 style="font-weight:500;font-size:20px;margin-bottom:12px">Invite Friends</h3><div class="row" style="background:var(--bg);border:1px solid var(--b);border-radius:12px;padding:10px 12px;flex-wrap:nowrap"><span class="mono" id="il" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><button class="btn" data-a="copy">Copy</button></div>
+<div class="row" style="margin:18px 0 4px"><h4 style="font-weight:500">Waiting Room (<span id="wc">0</span>)</h4><span class="sp"></span><span class="pill g">● LOCKED BY DEFAULT</span></div><div id="wl"></div></div></div></main>
+
+<main id="room" class="v"><div class="rg"><section><div class="rt"><h2 id="rtitle" style="font-size:22px"></h2><span class="pill g" id="sync">● LIVE</span><span class="pill" id="rcode"></span><span class="sp"></span><button class="btn" data-a="edge">Edge States</button><button class="btn" data-a="hcb" id="hcb">Host Controls</button><button class="btn dan" data-a="leave">Leave</button></div>
+<div id="fsw"><div id="stage" class="stage"><div id="ytbox" hidden style="position:absolute;inset:0;background:#000;z-index:1"><div id="ytplayer" style="width:100%;height:100%"></div><div id="ytguard" hidden style="position:absolute;inset:0;z-index:2;cursor:pointer"></div></div><div class="badge mono" id="badge"></div><button class="mv ib" id="mvb" title="Drag to move the movie" aria-label="Move movie">✥</button><button class="mv ib" data-a="rl" title="Reset layout" aria-label="Reset layout">⟲</button><div class="empty" id="empty">Waiting for the host to start the movie…</div><div class="empty off" id="off" hidden></div><div id="fx"></div>
+<div class="ctl"><div class="bar" id="seek"><i id="bar"></i></div><div class="row" style="gap:6px"><button class="ib" data-a="back10" id="b10" aria-label="Back 10 seconds" title="Back 10s (←)">⏪ 10</button><button class="ib" data-a="pp" id="pp" aria-label="Play or pause" title="Play/pause (Space)">▶</button><button class="ib" data-a="fwd10" id="f10" aria-label="Forward 10 seconds" title="Forward 10s (→)">10 ⏩</button><button class="ib" data-a="mute" id="mu" aria-label="Mute">🔊</button><span class="mono" id="tm">0:00 / 0:00</span><span class="mu sm" id="hint"></span><span class="sp"></span><button class="btn sm" data-a="openchg" id="chg">Change Video</button><button class="ib" data-a="fs" aria-label="Fullscreen">⛶</button></div></div></div><div id="strip"></div>
+<div id="chgModal" class="mwrap" hidden><div class="card mbox"><div class="row" style="margin-bottom:10px"><h3 style="font-size:18px">Change Video</h3><span class="sp"></span><button class="ib" data-a="closechg" aria-label="Close">✕</button></div><p class="mu sm" style="margin:0 0 12px">Pick a local video file or paste a YouTube / direct video URL. All members stay synced.</p><button class="btn pri" data-a="pick" style="width:100%">Choose Local Video File…</button><button class="btn" data-a="screen" style="width:100%;margin-top:8px">🖥 Share a browser tab / window instead</button><hr><label class="mu sm" for="vu2">Or paste a video URL</label><div class="row" style="margin-top:6px;flex-wrap:nowrap"><input id="vu2" class="mono" style="flex:1" placeholder="https://youtube.com/watch?v=… or https://…/video.mp4 / .m3u8" aria-label="Video link"><button class="btn pri" data-a="url2">Load URL</button></div><p id="chgmsg" class="sm" style="margin:10px 0 0;color:var(--y)" hidden></p></div></div></div>
+<div class="rb"><span class="mu sm">React:</span><span id="rx"></span><span class="sp"></span><button class="btn" data-a="mic" id="micb">🎙 Mic Off</button><button class="btn" data-a="cam" id="camb">📷 Cam Off</button></div>
+<p class="mu sm mono" id="foot"></p></section>
+<aside class="side2"><h3 id="wt" style="font-weight:500;font-size:17px"></h3><div class="tiles" id="tiles"></div>
+<div class="tabs"><button class="tab on" data-a="tab" data-k="chat">Live Chat</button><button class="tab" data-a="tab" data-k="health">Host &amp; Health</button></div>
+<div class="pane" id="chat"><div id="msgs"></div><div class="row" style="flex-wrap:nowrap"><input id="ci" style="flex:1" placeholder="Say something…" aria-label="Chat message"><button class="btn pri" data-a="say">Send</button></div></div>
+<div class="pane" id="healthp" hidden><div id="health"></div></div></aside></div></main>
+
+<main id="edge" class="v"><div class="row"><h2 style="font-size:24px">KinoRoom · MVP Safeguards &amp; Error Handling</h2><span class="sp"></span><button class="btn pri" data-a="back">← Back to Screening Room</button></div>
+<h2 style="font-size:30px;margin-top:32px">Graceful recovery for browser codecs, weak networks, and host disconnects</h2>
+<p class="mu">Clear, friendly handling that never exposes file paths or breaks room state.</p>
+<div class="ec"><div class="card"><div class="row"><span class="mu sm">Unsupported video format</span><span class="sp"></span><span class="pill y">● CODEC UNSUPPORTED</span></div><h3>This browser cannot decode HEVC (.mkv)</h3><p class="mu">WebRTC streaming needs browser-native codecs. Select an MP4 (H.264 + AAC) or WebM (VP9 + Opus) file so everyone can watch smoothly.</p><div class="code mono mu">Detected: Movie.2026.HEVC.mkv · Audio: DTS 5.1</div></div>
+<div class="card"><div class="row"><span class="mu sm">Weak connection</span><span class="sp"></span><span class="pill y">● RE-SYNC · 840ms</span></div><h3>Buffering — aligning to host at 01:14:22</h3><p class="mu">Your download speed dipped below 4 Mbps. KinoRoom steps your stream down to 720p and re-locks playback to the host's timestamp.</p><div class="code mono mu">Adaptive bitrate: 1080p → 720p · Packet loss: 3.8%</div></div>
+<div class="card r"><div class="row"><span class="mu sm">Host disconnected</span><span class="sp"></span><span class="pill r">● HOST OFFLINE · PAUSED</span></div><h3>The host lost connection</h3><p class="mu">Because the host's computer is the video source, playback is paused. Voice and text chat stay active while we wait for the host to reconnect.</p><div class="code mono mu">Room closes automatically in <b id="cd">48</b>s if unresolved</div></div></div></main>
+
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const V=document.createElement('video');V.playsInline=true;
+const RTC_CFG={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']}]};
+let liveMode=false,hls=null;
+function setNet(mode){const n=document.getElementById('net');if(!n)return;
+ if(mode==='online'){n.textContent='● LIVE · works across devices';n.className='pill g'}
+ else if(mode==='local'){n.textContent='● LOCAL MODE · same-browser tabs only';n.className='pill y'}
+ else if(mode==='offline'){n.textContent='● SERVER DISCONNECTED';n.className='pill r'}}
+/* Room transport: WebSocket relay (any device) → falls back to BroadcastChannel (tabs of one browser). */
+class RoomChannel{
+ constructor(name){this.name=name;this.onmessage=null;this.q=[];this.ws=null;this.bc=null;this.closed=false;this.ok=false;
+  if(!/^https?:$/.test(location.protocol)){this.fallback();return}
+  try{
+   const ws=this.ws=new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host);
+   const t=setTimeout(()=>{if(!this.ok){try{ws.close()}catch(e){}this.fallback()}},2500);
+   ws.onopen=()=>{this.ok=true;clearTimeout(t);ws.send(JSON.stringify({type:'join',room:name}));this.q.forEach(m=>ws.send(m));this.q=[];setNet('online')};
+   ws.onmessage=e=>{try{const m=JSON.parse(e.data);this.onmessage&&this.onmessage({data:m})}catch(err){}};
+   ws.onerror=()=>{if(!this.ok){clearTimeout(t);this.fallback()}};
+   ws.onclose=()=>{if(this.ok&&!this.closed)setNet('offline')};
+  }catch(e){this.fallback()}
+ }
+ fallback(){if(this.bc||this.closed)return;this.ws=null;this.bc=new BroadcastChannel(this.name);this.bc.onmessage=e=>this.onmessage&&this.onmessage(e);this.q.forEach(m=>this.bc.postMessage(JSON.parse(m)));this.q=[];setNet('local')}
+ postMessage(m){if(this.bc)this.bc.postMessage(m);else if(this.ws&&this.ws.readyState===1)this.ws.send(JSON.stringify(m));else this.q.push(JSON.stringify(m))}
+ close(){this.closed=true;try{this.bc&&this.bc.close()}catch(e){}try{this.ws&&this.ws.close()}catch(e){}}
+}
+const isHls=u=>/\.m3u8(\?|#|$)/i.test(u);
+function killHls(){if(hls){try{hls.destroy()}catch(e){}hls=null}}
+function loadHlsLib(){return new Promise((res,rej)=>{if(window.Hls)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js';s.onload=res;s.onerror=()=>rej(new Error('hls'));document.head.appendChild(s)})}
+function setVideoSrc(u){
+ killHls();V.removeAttribute('crossorigin');V.srcObject=null;
+ if(isHls(u)&&!V.canPlayType('application/vnd.apple.mpegurl')){
+  loadHlsLib().then(()=>{
+   if(!window.Hls||!Hls.isSupported()){V.src=u;V.load();return}
+   hls=new Hls({enableWorker:true});hls.loadSource(u);hls.attachMedia(V);
+   hls.on(Hls.Events.ERROR,(ev,d)=>{if(d&&d.fatal&&me.role==='host'){fileErr='Could not play this HLS (.m3u8) stream. The link may have expired, or the server blocks other websites (CORS) / hotlinking.';renderFile();if(inRoom)addSysMsg(fileErr)}});
+  }).catch(()=>{V.src=u;V.load()});
+ }else{V.src=u;V.load()}
+}
+let ytPlayer=null,ytMode=false,ytReady=false,ytVideoId='',ytApiReady=false,ytPending=null;
+let syncLinkMode=false,corsTainted=false,activeDirectUrl='',pendingStreamConnect=false,lastHostSt=null,activeTitle='Movie night';
+
+function resetYtDom(){
+ const box=$('#ytbox');
+ box.innerHTML='<div id="ytplayer" style="width:100%;height:100%"></div><div id="ytguard" hidden style="position:absolute;inset:0;z-index:2;cursor:pointer"></div>';
+}
+function destroyYT(){
+ killHls();liveMode=false;
+ if(ytPlayer){try{ytPlayer.destroy()}catch(e){}ytPlayer=null}
+ ytMode=false;ytReady=false;ytVideoId='';
+ resetYtDom();
+ $('#ytbox').hidden=true;
+ V.style.display='block';
+}
+function stageMsg(t,withShare){const e=$('#empty');if(!e)return;e.style.zIndex=3;
+ e.innerHTML=t?('<div style="max-width:520px"><p style="margin:0 0 12px;color:var(--y)">'+esc(t)+'</p>'+(withShare&&me.role==='host'?'<button class="btn pri" data-a="ytshare">▶ Open on YouTube &amp; share that tab</button><p class="mu sm" style="margin:10px 0 0">Plays the video from YouTube’s own site and streams it to everyone, in sync.</p>':'')+'</div>'):'';
+ e.hidden=!t}
+let ytApiT=null;
+const ytOriginOk=()=>/^https?:$/.test(location.protocol);
+const YT_ERR={2:'This YouTube link has an invalid video ID.',5:'The YouTube player hit an internal error. Try again.',100:'YouTube says this video was not found, or it is private / removed.',101:'The video owner has disabled embedding for this video — it cannot be played inside other apps.',150:'The video owner has disabled embedding for this video — it cannot be played inside other apps.',153:'YouTube refused to play because this page has no valid web address (origin). Open KinoRoom from http://localhost or an https:// link — not from a file:// file or a sandboxed preview.'};
+function ytApiFail(msg){ytPending=null;fileErr=msg;renderFile();if(inRoom){addSysMsg(msg);stageMsg(msg,true)}}
+function loadYouTubeAPI(){
+ if(ytApiReady)return;
+ if(!document.querySelector('script[data-youtube-api]')){
+  const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.dataset.youtubeApi='1';
+  s.onerror=()=>{s.remove();ytApiFail('Could not load the YouTube player script. Check your internet / ad-blocker, and make sure this page is not running in a sandbox that blocks youtube.com.')};
+  document.head.appendChild(s);
+ }
+ clearTimeout(ytApiT);ytApiT=setTimeout(()=>{if(!ytApiReady){document.querySelector('script[data-youtube-api]')?.remove();ytApiFail('YouTube player did not load in time (blocked network or sandbox). Try "Share a tab / window" instead.')}},10000);
+}
+window.onYouTubeIframeAPIReady=()=>{clearTimeout(ytApiT);ytApiReady=true;if(ytPending){const p=ytPending;ytPending=null;createYTPlayer(p.id,p.host,p.title)}};
+function createYTPlayer(id,isHost,title){
+ if(isHost){Object.values(pcs).forEach(p=>p.close());pcs={};S=null}
+ else{gpc?.close();gpc=null}
+ if(title)activeTitle=title;
+ ytMode=true;ytVideoId=id;syncLinkMode=false;activeDirectUrl='';
+ V.pause();if(V.src&&V.src.startsWith('blob:'))URL.revokeObjectURL(V.src);V.removeAttribute('src');V.srcObject=null;
+ $('#ytbox').hidden=false;V.style.display='none';stageMsg(inRoom&&isHost?'Loading YouTube player…':'');
+ const guard=$('#ytguard');if(guard)guard.hidden=!!isHost;
+ if(inRoom){
+  $('#rtitle').textContent='Movie Night · '+(activeTitle||'YouTube');
+  $('#badge').textContent='YOUTUBE SYNC · Time-locked to Host';
+ }
+ if(ytPlayer&&ytReady&&typeof ytPlayer.loadVideoById==='function'){
+  ytPlayer.loadVideoById(id);
+  if(isHost&&inRoom){send({t:'ytload',videoId:id,title:activeTitle});broadcastState()}
+  renderFile();
+  return;
+ }
+ ytReady=false;
+ if(ytPlayer){try{ytPlayer.destroy()}catch(e){}ytPlayer=null}
+ resetYtDom();
+ const g2=$('#ytguard');if(g2)g2.hidden=!!isHost;
+ const mount=()=>{ytPlayer=new YT.Player('ytplayer',{width:'100%',height:'100%',videoId:id,playerVars:Object.assign({autoplay:0,controls:isHost?1:0,fs:0,playsinline:1,rel:0,enablejsapi:1},ytOriginOk()?{origin:location.origin,widget_referrer:location.href}:{}),events:{
+  onReady:()=>{
+   ytReady=true;fileErr=null;stageMsg('');if(me.role==='guest'&&!lastHostSt)stageMsg('Waiting for the host to press play…');renderFile();
+   if(isHost&&inRoom){send({t:'ytload',videoId:id,title:activeTitle});broadcastState()}
+   else if(!isHost&&lastHostSt&&lastHostSt.yt&&lastHostSt.videoId===id)syncYouTube(lastHostSt);
+  },
+  onStateChange:()=>{
+   if(!inRoom||!ytPlayer)return;
+   const st=ytPlayer.getPlayerState();
+   if(isHost){broadcastState();upd(ytPlayer.getCurrentTime(),ytPlayer.getDuration(),st!==1)}
+   else if(lastHostSt&&lastHostSt.yt&&(st===1&&lastHostSt.paused||st===2&&!lastHostSt.paused))syncYouTube(lastHostSt);
+  },
+  onError:ev=>{const c=ev&&ev.data;fileErr=YT_ERR[c]||('YouTube could not play this video (error '+c+'). It may need sign-in or have age/region limits.');renderFile();if(inRoom){addSysMsg(fileErr);stageMsg(fileErr,true)}}
+ }})};
+ if(window.YT&&YT.Player)mount();else{ytPending={id,host:isHost,title};loadYouTubeAPI()}
+}
+function parseYouTubeId(raw){try{const u=new URL(raw);if(u.hostname==='youtu.be'||u.hostname.endsWith('.youtu.be'))return u.pathname.split('/').filter(Boolean)[0]||null;if(u.hostname==='youtube.com'||u.hostname.endsWith('.youtube.com')){if(u.pathname==='/watch')return u.searchParams.get('v');const m=u.pathname.match(/^\/(embed|shorts|live)\/([^/?]+)/);return m?m[2]:null}}catch(e){}return null}
+const mediaTime=()=>ytMode&&ytPlayer&&ytReady?ytPlayer.getCurrentTime():V.currentTime;
+const mediaDuration=()=>ytMode&&ytPlayer&&ytReady?ytPlayer.getDuration():V.duration;
+const mediaPaused=()=>ytMode&&ytPlayer&&ytReady?ytPlayer.getPlayerState()!==1:V.paused;
+function mediaPlay(){if(ytMode){if(ytReady)ytPlayer.playVideo()}else V.play().catch(()=>{})}
+function mediaPause(){if(ytMode){if(ytReady)ytPlayer.pauseVideo()}else V.pause()}
+function mediaSeek(t){if(ytMode){if(ytReady)ytPlayer.seekTo(t,true)}else V.currentTime=t}
+async function shareScreen(){
+ const modalMsg=$('#chgmsg');
+ const fail=t=>{if(inRoom&&!$('#chgModal').hidden&&modalMsg){modalMsg.textContent=t;modalMsg.hidden=false}else{fileErr=t;if(!file)file={name:'Shared tab / window',size:0,url:true,screen:true};renderFile()}if(inRoom)flash(t)};
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getDisplayMedia){fail('This browser cannot share a tab/window. Use desktop Chrome, Edge or Firefox.');return}
+ let ds;
+ try{ds=await navigator.mediaDevices.getDisplayMedia({video:{frameRate:30},audio:true})}
+ catch(e){fail(e&&e.name==='NotAllowedError'?'Screen sharing was cancelled or blocked.':'Could not start screen sharing: '+(e&&e.message||e));return}
+ destroyYT();syncLinkMode=false;corsTainted=false;activeDirectUrl='';
+ Object.values(pcs).forEach(p=>p.close());pcs={};
+ if(V.src&&V.src.startsWith('blob:'))URL.revokeObjectURL(V.src);V.removeAttribute('src');
+ file={name:'Shared tab / window',size:0,url:true,screen:true};fileErr=null;fileWarn=null;liveMode=true;
+ fileWarn=ds.getAudioTracks().length?null:'No audio is being shared. In Chrome, pick a TAB and tick “Share tab audio” so friends can hear the movie.';
+ activeTitle='Live screen share';
+ S=null;V.srcObject=ds;V.muted=true;V.play().catch(()=>{});
+ const vt=ds.getVideoTracks()[0];
+ vt&&vt.addEventListener('ended',()=>{
+  if(!file||!file.screen)return;
+  V.pause();V.srcObject=null;S=null;liveMode=false;Object.values(pcs).forEach(p=>p.close());pcs={};
+  fileErr='Screen sharing stopped.';renderFile();
+  if(inRoom){addSysMsg('Screen sharing stopped.');send({t:'videometa',mode:'loading',title:'Waiting for host…'})}
+ });
+ $('#chgModal').hidden=true;renderFile();
+ if(inRoom){$('#rtitle').textContent='Movie Night · Live screen share';$('#badge').textContent='SCREEN SHARE · Starting…';pendingStreamConnect=true;send({t:'videometa',mode:'loading',title:activeTitle})}
+}
+function syncYouTube(m){
+ if(!ytMode||!ytPlayer||!ytReady)return;
+ const target=(m.cur||0)+(!m.paused&&m.ts?Math.max(0,(Date.now()-m.ts)/1000):0);
+ if(Math.abs(ytPlayer.getCurrentTime()-target)>0.8)ytPlayer.seekTo(target,true);
+ const st=ytPlayer.getPlayerState();
+ if(m.paused){if(st===1||st===3)ytPlayer.pauseVideo()}
+ else{if(st!==1&&st!==3)ytPlayer.playVideo()}
+ upd(target,m.dur,m.paused);
+}
+
+function loadSyncedDirectUrl(url,title){
+ if(me.role==='guest'){gpc?.close();gpc=null}
+ destroyYT();
+ syncLinkMode=true;activeDirectUrl=url;
+ if(title){activeTitle=title;$('#rtitle').textContent='Movie Night · '+title}
+ V.muted=false;setVideoSrc(url);
+ $('#empty').hidden=true;$('#mu').textContent='🔊';
+ $('#badge').textContent='SYNCED LINK · Time-locked to Host';
+}
+function syncDirectMedia(m){
+ if(!syncLinkMode)return;
+ if(m.directUrl&&activeDirectUrl!==m.directUrl)loadSyncedDirectUrl(m.directUrl,m.title);
+ const target=(m.cur||0)+(!m.paused&&m.ts?Math.max(0,(Date.now()-m.ts)/1000):0);
+ if(V.readyState>=1){
+  if(isFinite(target)&&Math.abs(V.currentTime-target)>0.45)V.currentTime=target;
+  if(m.paused){if(!V.paused)V.pause()}
+  else if(V.paused){V.play().catch(()=>{V.muted=true;$('#mu').textContent='🔇';V.play().catch(()=>{});flash('Click 🔊 to unmute')})}
+ }
+ upd(target,m.dur,m.paused);
+}
+
+const me={id:Math.random().toString(36).slice(2,8),name:'',role:'',code:''};
+let bc,guests=[],wait=[],roster=[],pcs={},gpc,S,file,fileErr,fileWarn,inRoom=false,cur=0,tick,cd,offT,hostMuted=false,hostMutedGuests={};
+const lt={audio:null,video:null},calls={},auds={},vids={},pst={};
+const views=['home','join','host','room','edge'],EM=['🍿','😂','😱','❤️','👏','🔥'];
+const fmt=s=>{s=Math.max(0,s|0);const h=s/3600|0,m=(s%3600)/60|0;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(s%60).padStart(2,'0')};
+const mk=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ';return'KINO-'+(100+Math.random()*900|0)+'-'+A[Math.random()*24|0]+A[Math.random()*24|0]};
+function show(v){views.forEach(x=>$('#'+x).classList.toggle('on',x==v));$('#hb').hidden=v=='home';if(v=='room')$('#stage').prepend(V);if(v=='edge'){clearInterval(cd);let n=48;cd=setInterval(()=>{n=n?n-1:48;$('#cd').textContent=n},1000)}scrollTo(0,0)}
+function open(code){me.code=code;bc&&bc.close();bc=new RoomChannel('kino-'+code);bc.onmessage=e=>on(e.data);$('#cp').hidden=false;$('#cp').textContent='● ROOM: '+code}
+const send=m=>bc&&bc.postMessage({...m,from:me.id});
+const cap=()=>(V.captureStream||V.mozCaptureStream).call(V);
+function broadcastState(){if(me.role==='host'&&inRoom)send({t:'st',cur:mediaTime(),dur:mediaDuration(),paused:mediaPaused(),yt:ytMode,videoId:ytVideoId,syncLink:syncLinkMode,screen:!!(file&&file.screen&&me.role==='host'),directUrl:activeDirectUrl,title:activeTitle,ts:Date.now()})}
+function addIce(pc,c){pc.remoteDescription?pc.addIceCandidate(c).catch(()=>{}):(pc.q=pc.q||[]).push(c)}
+async function setRemote(pc,sdp){await pc.setRemoteDescription(sdp);(pc.q||[]).forEach(c=>pc.addIceCandidate(c).catch(()=>{}));pc.q=[]}
+
+function on(m){
+ if(m.to&&m.to!=me.id)return;
+ if(me.role=='host'){
+  if(m.t=='req'&&!wait.some(w=>w.id==m.from)&&!guests.some(g=>g.id==m.from)){wait.push({id:m.from,name:m.name});renderWait()}
+  if(m.t=='ready'){
+   if(ytMode&&ytVideoId){send({t:'ytload',to:m.from,videoId:ytVideoId,title:activeTitle});broadcastState()}
+   else if(syncLinkMode&&activeDirectUrl){send({t:'urlload',to:m.from,directUrl:activeDirectUrl,title:activeTitle});broadcastState()}
+   else{send({t:'videometa',to:m.from,mode:'webrtc',title:activeTitle});connect(m.from);broadcastState()}
+  }
+  if(m.t=='answer'&&pcs[m.from])setRemote(pcs[m.from],m.sdp);
+  if(m.t=='ice'&&pcs[m.from])addIce(pcs[m.from],m.c);
+  if(m.t=='bye'){guests=guests.filter(g=>g.id!=m.from);pcs[m.from]?.close();delete pcs[m.from];delete hostMutedGuests[m.from];pushRoster()}
+ }else if(me.role=='guest'){
+  if(m.t=='admit'){clearTimeout(offT);inRoom=true;setupRoom();show('room');send({t:'ready'})}
+  if(m.t=='deny')$('#jmsg').textContent='The host declined your request.';
+  if(m.t=='kick'){leave('You were removed from the room by the host.');return}
+  if(!inRoom)return;
+  if(m.t=='hostmute'){
+   hostMuted=!!m.muted;
+   if(lt.audio)lt.audio.enabled=!hostMuted;
+   Object.values(calls).forEach(attach);
+   shareMedia();lab();renderRoster();
+   addSysMsg(hostMuted?'You were muted by the host.':'The host unmuted you.');
+   return;
+  }
+  if(m.t=='offer')answer(m);
+  if(m.t=='ice'&&gpc)addIce(gpc,m.c);
+  if(m.t=='roster'){roster=m.list;renderRoster()}
+  if(m.t=='videometa'){
+   if(m.title){activeTitle=m.title;$('#rtitle').textContent='Movie Night · '+m.title}
+   if(m.mode==='webrtc'||m.mode==='loading'){
+    destroyYT();syncLinkMode=false;activeDirectUrl='';
+    if(m.mode==='loading'){V.pause();V.removeAttribute('src');V.srcObject=null;$('#empty').textContent='Loading new video from host…';$('#empty').hidden=false}
+    $('#badge').textContent='HOST STREAM · WebRTC';
+   }
+  }
+  if(m.t=='ytload')createYTPlayer(m.videoId,false,m.title);
+  if(m.t=='urlload')loadSyncedDirectUrl(m.directUrl,m.title);
+  if(m.t=='st'){
+   lastHostSt=m;
+   if(m.title&&m.title!==activeTitle){activeTitle=m.title;$('#rtitle').textContent='Movie Night · '+m.title}
+   if(m.yt){
+    if(!ytMode||ytVideoId!==m.videoId)createYTPlayer(m.videoId,false,m.title);
+    syncYouTube(m);
+   }else if(m.syncLink){
+    if(!syncLinkMode||activeDirectUrl!==m.directUrl)loadSyncedDirectUrl(m.directUrl,m.title);
+    syncDirectMedia(m);
+   }else{
+    if(ytMode||syncLinkMode){destroyYT();syncLinkMode=false;activeDirectUrl='';$('#badge').textContent='HOST STREAM · WebRTC'}
+    if(!m.paused&&V.srcObject&&V.paused)V.play().catch(()=>{});
+    liveMode=!!m.screen;
+    upd(m.cur,m.dur,m.paused);
+   }
+  }
+  if(m.t=='hostbye')hostOff();
+ }
+ if(m.t=='chat'&&inRoom)addChat(m);
+ if(m.t=='react'&&inRoom)float(m.e);
+ if(m.t=='c'&&inRoom)onCall(m);
+ if(m.t=='media'){pst[m.from]={mic:m.mic,cam:m.cam};if(inRoom)renderRoster()}
+}
+async function connect(id){
+ if(ytMode&&ytVideoId){send({t:'ytload',to:id,videoId:ytVideoId,title:activeTitle});return}
+ if(syncLinkMode&&activeDirectUrl){
+  send({t:'urlload',to:id,directUrl:activeDirectUrl,title:activeTitle});
+  return;
+ }
+ if(!S||!S.getTracks().length){
+  try{
+   S=cap();
+   corsTainted=false;
+  }catch(err){
+   if(err&&err.name==='SecurityError'&&file&&file.url&&activeDirectUrl){
+    corsTainted=true;
+    syncLinkMode=true;
+    fileWarn='This external server does not send CORS headers, so WebRTC pixel capture is blocked. Switched automatically to Synced Link Mode — guests load the same direct URL and stay time-synced with you.';
+    renderFile();
+    if(inRoom){
+     $('#badge').textContent='SYNCED LINK · Time-locked to '+guests.length+' guest(s)';
+     send({t:'urlload',to:id,directUrl:activeDirectUrl,title:activeTitle});
+    }
+    return;
+   }
+   throw err;
+  }
+ }
+ if(!S||!S.getTracks().length){pendingStreamConnect=true;return}
+ pcs[id]?.close();const pc=pcs[id]=new RTCPeerConnection(RTC_CFG);
+ S.getTracks().forEach(t=>pc.addTrack(t,S));
+ pc.onicecandidate=e=>e.candidate&&send({t:'ice',to:id,c:e.candidate});
+ pc.onconnectionstatechange=renderHealth;
+ await pc.setLocalDescription(await pc.createOffer());
+ send({t:'offer',to:id,sdp:pc.localDescription});
+}
+async function answer(m){
+ destroyYT();syncLinkMode=false;activeDirectUrl='';
+ $('#badge').textContent='HOST STREAM · WebRTC';
+ gpc?.close();gpc=new RTCPeerConnection(RTC_CFG);const pc=gpc;
+ pc.ontrack=e=>{
+  const st=e.streams[0];
+  if(st&&V.srcObject!==st){
+   V.srcObject=st;V.muted=false;$('#mu').textContent='🔊';
+   V.play().catch(()=>{V.muted=true;$('#mu').textContent='🔇';V.play().catch(()=>{});flash('Click 🔊 to unmute')});
+  }
+  $('#empty').hidden=true;
+ };
+ pc.onicecandidate=e=>e.candidate&&send({t:'ice',to:m.from,c:e.candidate});
+ pc.onconnectionstatechange=()=>{if(pc.connectionState=='failed')hostOff();renderHealth()};
+ await setRemote(pc,m.sdp);await pc.setLocalDescription(await pc.createAnswer());
+ send({t:'answer',to:m.from,sdp:pc.localDescription});
+}
+let ss,lastKey='',skT,lastTileKey='';
+const selfStream=()=>ss||(ss=new MediaStream([lt.video]));
+const hasSelfMic=()=>!!(lt.audio&&!hostMuted&&lt.audio.enabled);
+const hasMic=r=>r.id==me.id?hasSelfMic():!!(pst[r.id]?.mic&&!hostMutedGuests[r.id]);
+const vs=r=>!r?null:r.id==me.id?(lt.video?selfStream():null):(pst[r.id]?.cam?vids[r.id]||null:null);
+const shareMedia=to=>bc&&me.role&&send({t:'media',...(to?{to}:{}),mic:hasSelfMic(),cam:!!lt.video});
+function ensureCall(id){
+ if(calls[id])return calls[id];const pc=calls[id]=new RTCPeerConnection(RTC_CFG);
+ pc.onicecandidate=e=>e.candidate&&send({t:'c',to:id,c:e.candidate});
+ pc.ontrack=e=>{const s=e.streams[0]||new MediaStream([e.track]);
+  if(e.track.kind=='audio'){const a=auds[id]||(auds[id]=new Audio());a.srcObject=s;a.muted=!!hostMutedGuests[id];a.play().catch(()=>{})}
+  else{vids[id]=s;e.track.onunmute=()=>renderRoster();renderRoster()}};
+ return pc}
+function attach(pc){pc.getTransceivers().forEach(tr=>{tr.direction='sendrecv';const k=tr.receiver.track.kind;tr.sender.replaceTrack(k=='audio'?(hasSelfMic()?lt.audio:null):lt.video).catch(()=>{})})}
+async function startCall(id){const pc=ensureCall(id);pc.addTransceiver('audio');pc.addTransceiver('video');attach(pc);await pc.setLocalDescription(await pc.createOffer());send({t:'c',to:id,d:pc.localDescription});shareMedia(id)}
+async function onCall(m){
+ if(m.d){const pc=ensureCall(m.from);await setRemote(pc,m.d);if(m.d.type=='offer'){attach(pc);await pc.setLocalDescription(await pc.createAnswer());send({t:'c',to:m.from,d:pc.localDescription});shareMedia(m.from)}}
+ else if(m.c&&calls[m.from])addIce(calls[m.from],m.c)}
+function syncCalls(){
+ if(!inRoom||!me.role||!bc)return;const ids=roster.map(r=>r.id).filter(i=>i!=me.id);
+ Object.keys(calls).forEach(i=>{if(!ids.includes(i)){calls[i].close();delete calls[i];auds[i]?.pause();delete auds[i];delete vids[i];delete pst[i]}});
+ ids.forEach(i=>{if(!calls[i]&&me.id<i)startCall(i)});
+ const k=ids.join();if(k!=lastKey){lastKey=k;shareMedia()}}
+async function tog(kind){
+ if(kind=='audio'&&hostMuted&&!lt.audio){flash('Muted by host');return}
+ if(kind=='audio'&&hostMuted&&lt.audio){flash('Muted by host');return}
+ if(lt[kind]){lt[kind].stop();lt[kind]=null}
+ else{try{const s=await navigator.mediaDevices.getUserMedia(kind=='audio'?{audio:{echoCancellation:true,noiseSuppression:true}}:{video:true});lt[kind]=s.getTracks()[0];if(kind=='audio'&&hostMuted)lt.audio.enabled=false}catch{$('#jmsg').textContent='Could not access your '+(kind=='audio'?'microphone':'camera')+'. Allow it in your browser permissions.'}}
+ ss=null;Object.values(calls).forEach(attach);shareMedia();lab();renderRoster()}
+function lab(){const a=hasSelfMic(),v=!!lt.video;['#micb','#jm'].forEach(s=>$(s).textContent=hostMuted?'🔇 Muted by Host':(a?'🎙 Mic On':'🎙 Mic Off'));['#camb','#jc'].forEach(s=>$(s).textContent=v?'📷 Cam On':'📷 Cam Off');const p=$('#pv');p.hidden=!v;p.srcObject=v?selfStream():null}
+function flash(t){const h=$('#hint');h.textContent=t;clearTimeout(skT);skT=setTimeout(()=>h.textContent=me.role=='host'?'':'Host controls playback',1500)}
+function skip(d){if(me.role!='host'){flash('Only the host can skip');return}if(file&&file.screen){flash('Control playback in the shared tab');return}const dur=mediaDuration();if(!dur)return;mediaSeek(Math.min(dur,Math.max(0,mediaTime()+d)));broadcastState();flash(d>0?'+10s ⏩':'⏪ −10s')}
+function hostOff(){let n=60;const o=$('#off');o.hidden=false;clearInterval(cd);const r=()=>{o.innerHTML=`<div><span class="pill r">● HOST OFFLINE · PAUSED</span><h3 style="margin:14px 0 8px;font-weight:500">The host lost connection</h3><p>Chat stays on while we wait. ${n?`Room closes in ${n}s.`:'The room has closed.'}</p>${n?'':'<button class="btn" data-a="leave">Leave room</button>'}</div>`};r();cd=setInterval(()=>{n=Math.max(0,n-1);r();if(!n)clearInterval(cd)},1000)}
+
+function upd(c,d,p){cur=c;$('#tm').textContent=liveMode?'● LIVE':fmt(c)+' / '+fmt(d||0);$('#bar').style.width=liveMode?'100%':(d?c/d*100:0)+'%';$('#pp').textContent=liveMode?'●':p?'▶':'❚❚'}
+V.ontimeupdate=V.onplay=V.onpause=V.onseeked=()=>{if(me.role=='host'){upd(V.currentTime,V.duration,V.paused);broadcastState()}};
+V.onloadedmetadata=()=>{
+ if(me.role==='guest'){
+  if(syncLinkMode&&lastHostSt&&lastHostSt.syncLink)syncDirectMedia(lastHostSt);
+  return;
+ }
+ if(me.role!='host')return;
+ if(file&&file.screen&&V.srcObject){
+  S=V.srcObject;fileErr=null;pendingStreamConnect=false;
+  if(inRoom){$('#badge').textContent='SCREEN SHARE · LIVE to '+guests.length+' guest(s)';guests.forEach(g=>connect(g.id))}
+  renderFile();return;
+ }
+ fileErr=null;fileWarn=null;S=null;corsTainted=false;syncLinkMode=false;
+ try{
+  S=cap();
+ }catch(err){
+  if(err&&err.name==='SecurityError'&&file&&file.url){
+   corsTainted=true;
+   syncLinkMode=true;
+   fileWarn='This server does not return CORS headers, so WebRTC pixel re-streaming is restricted by the browser. KinoRoom will use Synced Link Mode so all guests load the link directly and stay time-synced with you.';
+  }
+ }
+ if(inRoom){
+  if(syncLinkMode&&activeDirectUrl){
+   $('#badge').textContent='SYNCED LINK · Time-locked to '+guests.length+' guest(s)';
+   send({t:'urlload',directUrl:activeDirectUrl,title:activeTitle});
+   V.play().catch(()=>{});
+  }else{
+   $('#badge').textContent='HOST STREAM · WebRTC to '+guests.length+' guest(s)';
+   pendingStreamConnect=true;
+   V.play().catch(()=>{});
+   if(V.readyState>=3&&S&&S.getTracks().length){pendingStreamConnect=false;guests.forEach(g=>connect(g.id))}
+  }
+ }
+ renderFile();
+};
+V.oncanplay=V.onplaying=()=>{
+ if(me.role==='guest'){
+  if(syncLinkMode&&lastHostSt&&lastHostSt.syncLink)syncDirectMedia(lastHostSt);
+  return;
+ }
+ if(me.role==='host'&&inRoom&&!ytMode&&!syncLinkMode&&(pendingStreamConnect||!S||!S.getTracks().length)){
+  try{
+   const capS=cap();
+   if(capS&&capS.getTracks().length){S=capS;pendingStreamConnect=false;guests.forEach(g=>connect(g.id))}
+  }catch(e){}
+ }
+};
+V.onerror=()=>{
+ if(me.role!='host')return;
+ const code=V.error?.code;
+ if(file?.url){
+  const isMkv=/\.mkv(\?|#|$)/i.test(activeDirectUrl||file.name);
+  if(code===4){
+   fileErr=isMkv
+    ?'This .mkv link loaded, but your browser cannot decode its video/audio codec (for example HEVC/H.265 or AC3/DTS audio). Browsers can play .mkv files only when encoded with H.264 + AAC/MP3.'
+    :'Could not decode or reach this video URL (MEDIA_ERR_SRC_NOT_SUPPORTED). Check that the link has not expired, allows hotlinking/range requests, and uses H.264/VP9 video.';
+  }else if(code===2){
+   fileErr='Network error while fetching the video stream. The link or Cloudflare Worker may have timed out, blocked hotlinking (403), or returned 404.';
+  }else if(code===3){
+   fileErr='Playback aborted due to a decoding error in the stream (corrupted frame or unsupported audio track).';
+  }else{
+   fileErr='Could not load this video link. Verify that the URL is still active and directly serves a browser-playable video stream.';
+  }
+ }else{
+  fileErr='This browser cannot decode '+file.name+'. Choose an MP4 (H.264 + AAC) or WebM (VP9 + Opus) file.';
+ }
+ renderFile();
+ if(inRoom){addSysMsg(fileErr);flash(fileErr)}
+};
+
+function renderFile(){
+ const c=$('#fc'),sb=$('#sb');
+ if(!file){c.className='fcard';c.innerHTML='<div class="row"><button class="btn pri" data-a="pick">Choose a video file</button><span class="mu sm">MP4 (H.264 + AAC) or WebM (VP9 + Opus)</span></div>';sb.disabled=true;return}
+ const ok=!fileErr&&(file.youtube?true:V.videoWidth>0),gb=(file.size||0)/1073741824,n=Math.max(guests.length,3);
+ c.className='fcard'+(ok?'':' er');
+ c.innerHTML=`<h3 style="font-weight:500;font-size:22px;word-break:break-all">${esc(file.name)}</h3><div class="mono mu">${file.screen?'Live screen share':file.youtube?'YouTube embed':file.url?(syncLinkMode?'Synced direct link (no-CORS)':'Network link'):gb>=1?gb.toFixed(2)+' GB':((file.size||0)/1048576|0)+' MB'}${ok&&!file.youtube?' · '+fmt(V.duration)+' · '+V.videoWidth+'×'+V.videoHeight:''}</div>
+ ${fileErr?`<p style="color:var(--y);margin:12px 0 0">${esc(fileErr)}</p>${file.youtube?'<button class="btn sm" data-a="ytshare" style="margin-top:10px">▶ Open on YouTube &amp; share that tab</button>':file.url&&!file.screen?'<button class="btn sm" data-a="screen" style="margin-top:10px">🖥 Share a tab / window instead</button>':''}`:`<div class="stats"><div><small>Codec support</small><b style="color:${ok?'var(--g)':'var(--m)'}">${ok?(file.youtube?(ytReady?'YouTube player ready':'Player loads in the room'):file.screen?'Screen capture ready':syncLinkMode?'Browser-decodable (Synced URL)':'Browser-decodable'):'Checking…'}</b></div><div><small>${syncLinkMode?'Sync mode':'Upload estimate'}</small><b style="color:#a79cff">${syncLinkMode?'Direct URL time-sync':'~'+(2.5*n).toFixed(1)+' Mbps for '+n+' guests'}</b></div><div><small>Privacy guard</small><b style="color:var(--g)">${file.url?'Direct stream session':'Local file path hidden from peers'}</b></div></div>`}
+ ${fileWarn&&!fileErr?`<p class="sm" style="color:var(--y);margin:12px 0 0">${esc(fileWarn)}</p>${file.youtube?'<button class="btn sm" data-a="ytshare" style="margin-top:10px">▶ Open on YouTube &amp; share that tab</button>':''}`:''}`;
+ sb.disabled=!ok;
+}
+function renderWait(){
+ const h=wait.length?wait.map(w=>`<div class="wi"><div><b>${esc(w.name)}</b><div class="mu sm">Waiting to join</div></div><div class="row" style="gap:6px"><button class="btn pri sm" data-a="admit" data-id="${w.id}">Admit</button><button class="btn dan sm" data-a="deny" data-id="${w.id}">Decline</button></div></div>`).join(''):'<p class="mu sm">No one is waiting. Share the invite link to let friends request entry.</p>';
+ $('#wl').innerHTML=h;$('#wc').textContent=wait.length;renderHealth();
+}
+function pushRoster(){roster=[{id:me.id,name:me.name,host:1},...guests];renderRoster();guests.length&&send({t:'roster',list:roster});renderWait()}
+function renderRoster(){
+ $('#wt').textContent=`Watching Together (${roster.length})`;
+ const tileKey=roster.map(r=>r.id+':'+(vs(r)?1:0)+':'+(r.host?1:0)).join('|');
+ if(tileKey!==lastTileKey){
+  lastTileKey=tileKey;
+  $('#tiles').innerHTML=roster.map(r=>{
+   const stream=vs(r);
+   const label=`${esc(r.name)}${r.host?' (Host)':''}${r.id==me.id?' (You)':''}`;
+   return `<div class="tile ${r.host?'h':''}" data-id="${r.id}">${stream?'<video data-v="'+r.id+'"'+(r.id==me.id?' class="self"':'')+' autoplay muted playsinline></video>':`<div class="av">${esc(r.name.slice(0,2).toUpperCase())}</div>`}<span class="tmute" data-m="${r.id}"${hasMic(r)?' hidden':''} title="Muted">🔇</span><span class="hname">${label}</span></div>`;
+  }).join('');
+  document.querySelectorAll('[data-v]').forEach(v=>{v.srcObject=vs(roster.find(r=>r.id==v.dataset.v));v.play().catch(()=>{})});
+  applyFloats();
+ }else{
+  roster.forEach(r=>{
+   const m=$('#tiles').querySelector(`[data-m="${r.id}"]`);
+   if(m)m.hidden=hasMic(r);
+   const v=$('#tiles').querySelector(`[data-v="${r.id}"]`);
+   const s=vs(r);
+   if(v&&s&&v.srcObject!==s){v.srcObject=s;v.play().catch(()=>{})}
+  });
+ }
+ syncCalls();
+ $('#foot').textContent=`Stream mode: ${ytMode?'YouTube sync':syncLinkMode?'synced direct URL':'direct WebRTC host-to-participants'} (${roster.length}/5 active)`;
+ renderHealth();
+}
+function renderHealth(){
+ const H=me.role=='host';let h='';
+ if(H){
+  h+=`<h4 style="font-weight:500;margin-bottom:6px">Waiting Room (${wait.length})</h4>`+(wait.map(w=>`<div class="wi"><b>${esc(w.name)}</b><div class="row" style="gap:6px"><button class="btn pri sm" data-a="admit" data-id="${w.id}">Admit</button><button class="btn dan sm" data-a="deny" data-id="${w.id}">Decline</button></div></div>`).join('')||'<p class="mu sm">No one waiting.</p>');
+  h+=`<div class="row" style="margin:16px 0 6px"><h4 style="font-weight:500">Participants (${guests.length})</h4><span class="sp"></span>${guests.length?'<button class="btn sm" data-a="muteall">Mute All</button>':''}</div>`;
+  h+=(guests.map(g=>{
+   const muted=!!hostMutedGuests[g.id]||!(pst[g.id]?.mic);
+   const hostM=!!hostMutedGuests[g.id];
+   const state=ytMode?'youtube':syncLinkMode?'synced link':(pcs[g.id]?.connectionState||'idle');
+   return `<div class="wi" style="gap:8px;flex-wrap:wrap"><div style="min-width:0;flex:1"><b>${esc(g.name)}</b> <span class="sm mu">${muted?'🔇':'🎙'}</span><div><span class="pill ${ytMode||syncLinkMode||pcs[g.id]?.connectionState=='connected'?'g':'y'}" style="margin-top:4px;display:inline-block">${state}</span></div></div><div class="row" style="gap:6px"><button class="btn sm" data-a="hostmute" data-id="${g.id}">${hostM?'Unmute':'Mute'}</button><button class="btn dan sm" data-a="kick" data-id="${g.id}">Kick</button></div></div>`;
+  }).join('')||'<p class="mu sm">No guests yet.</p>');
+ }else{
+  const state=ytMode?'youtube':syncLinkMode?'synced link':(gpc?.connectionState||'waiting');
+  h=`<div class="wi"><b>Stream</b><span class="pill ${ytMode||syncLinkMode||gpc?.connectionState=='connected'?'g':'y'}">${state}</span></div><p class="mu sm">The host controls play, pause and seek.</p>`;
+ }
+ $('#health').innerHTML=h;
+}
+function setupRoom(){
+ const H=me.role=='host',t=file?file.name.replace(/\.[^.]+$/,'').replace(/[._]+/g,' '):(activeTitle||'Movie night');
+ if(H)activeTitle=t;
+ $('#rtitle').textContent='Movie Night'+(H||activeTitle?' · '+(H?t:activeTitle):'');$('#rcode').textContent=me.code;
+ $('#hcb').hidden=$('#chg').hidden=!H;$('#pp').disabled=$('#b10').disabled=$('#f10').disabled=!H;$('#empty').hidden=H;$('#off').hidden=true;
+ $('#hint').textContent=H?'':'Host controls playback';
+ $('#badge').textContent=H?(ytMode?'YOUTUBE SYNC · Time-locked to Host':syncLinkMode?'SYNCED LINK · Time-locked to '+guests.length+' guest(s)':'HOST STREAM · WebRTC to '+guests.length+' guest(s)'):'HOST STREAM · WebRTC';
+ $('#rx').innerHTML=EM.map(e=>`<button class="rx" data-a="react" data-e="${e}" aria-label="React ${e}">${e}</button>`).join(' ');
+ $('#mu').textContent=V.muted?'🔇':'🔊';V.controls=false;
+ lastTileKey='';
+ renderRoster();renderHealth();
+}
+function addChat(m){const d=document.createElement('div');d.className='msg';d.innerHTML=`<b>${esc(m.name)}</b><span class="mono">${fmt(cur)}</span><div>${esc(m.text)}</div>`;$('#msgs').append(d);$('#msgs').scrollTop=1e9}
+function addSysMsg(txt){const d=document.createElement('div');d.className='smsg';d.textContent=txt;$('#msgs').append(d);$('#msgs').scrollTop=1e9}
+function float(e){const s=document.createElement('span');s.className='fl';s.textContent=e;s.style.left=(10+Math.random()*80)+'%';$('#fx').append(s);setTimeout(()=>s.remove(),2500)}
+function leave(reason){
+ clearFsHideTimer();delete $('#fsw').dataset.fsActive;$('#fsw').classList.remove('ui-hidden','fs-on','is-dragging');$('#chgModal').hidden=true;
+ if(bc){send({t:me.role=='host'?'hostbye':'bye'});}
+ Object.values(pcs).forEach(p=>p.close());gpc?.close();pcs={};gpc=null;Object.keys(calls).forEach(i=>{calls[i].close();delete calls[i];auds[i]?.pause();delete auds[i];delete vids[i];delete pst[i]});['audio','video'].forEach(k=>{lt[k]?.stop();lt[k]=null});ss=null;lastKey='';lastTileKey='';hostMuted=false;hostMutedGuests={};lastHostSt=null;pendingStreamConnect=false;activeTitle='Movie night';lab();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});clearInterval(tick);clearInterval(cd);
+ V.pause();if(V.src&&V.src.startsWith('blob:'))URL.revokeObjectURL(V.src);V.removeAttribute('src');V.srcObject=null;destroyYT();guests=[];wait=[];roster=[];file=null;fileErr=null;fileWarn=null;S=null;inRoom=false;me.role='';$('#cp').hidden=true;$('#msgs').innerHTML='';show('home');
+ if(typeof reason==='string'&&reason){$('#hntxt').textContent=reason;$('#hnotice').hidden=false}
+}
+async function media(kind){
+ try{const s=await navigator.mediaDevices.getUserMedia({[kind]:true});return s}catch{return null}
+}
+function goJoin(code){me.role='guest';$('#jcode').value=code||'';$('#jname').value='';$('#jmsg').textContent='Host approval required · Audio & webcam are optional';show('join')}
+function loadVideoUrl(raw,errEl,closeModal){
+ const u=(raw||'').trim();
+ if(!/^https?:\/\//i.test(u)){
+  const msg='Paste a YouTube link or a direct video link (https://… .mp4 / .webm / .m3u8).';
+  if(errEl){errEl.textContent=msg;errEl.hidden=false}
+  else{file={name:u||'No link',size:0,url:true};fileErr=msg;fileWarn=null;renderFile()}
+  return;
+ }
+ if(errEl)errEl.hidden=true;
+ const id=parseYouTubeId(u);
+ if(id){
+  activeTitle='YouTube · '+id;
+  file={name:'YouTube video · '+id,size:0,url:true,youtube:true,videoId:id};fileErr=null;fileWarn=null;
+  if(!ytOriginOk())fileWarn='You opened KinoRoom as a local file / sandboxed preview, so YouTube will most likely refuse to play (error 153). Start it with start.bat / start.command (→ http://localhost:8787), or use the button below.';
+  if(inRoom)createYTPlayer(id,true,activeTitle);
+  else{destroyYT();Object.values(pcs).forEach(p=>p.close());pcs={};S=null;V.pause();V.removeAttribute('src');V.srcObject=null;ytMode=true;ytVideoId=id;syncLinkMode=false;activeDirectUrl=''}
+  renderFile();
+  if(closeModal)$('#chgModal').hidden=true;
+  return;
+ }
+ let cleanName='Linked video';
+ try{const p=new URL(u).pathname.split('/').filter(Boolean).pop();if(p)cleanName=decodeURIComponent(p)}catch(e){}
+ activeTitle=cleanName.replace(/\.[^.]+$/,'').replace(/[._]+/g,' ')||'Linked video';
+ file={name:cleanName,size:0,url:true};fileErr=null;fileWarn=null;
+ destroyYT();syncLinkMode=false;corsTainted=false;activeDirectUrl=u;S=null;
+ Object.values(pcs).forEach(p=>p.close());pcs={};
+ V.muted=false;setVideoSrc(u);
+ renderFile();
+ if(inRoom){
+  $('#rtitle').textContent='Movie Night · '+activeTitle;
+  $('#badge').textContent='HOST STREAM · Loading link…';
+  pendingStreamConnect=true;
+  send({t:'videometa',mode:'loading',title:activeTitle});
+ }
+ if(closeModal)$('#chgModal').hidden=true;
+}
+const act={
+ create(){me.role='host';me.name='Host';open(mk());guests=[];wait=[];hostMutedGuests={};file=null;fileErr=null;fileWarn=null;$('#il').textContent=location.href.split('#')[0]+'#'+me.code;pushRoster();renderFile();show('host')},
+ jp(){goJoin('')},jh(){goJoin($('#hc').value.trim().toUpperCase())},home(){me.role?leave():show('home')},edge(){show('edge')},
+ clnotice(){$('#hnotice').hidden=true},
+ back(){show(inRoom?'room':'home')},
+ pick(){$('#fi').click()},pick2(){$('#chgModal').hidden=false;$('#chgmsg').hidden=true;$('#vu2').value='';setTimeout(()=>$('#vu2').focus(),30)},
+ openchg(){act.pick2()},closechg(){$('#chgModal').hidden=true},
+ async copy(){try{await navigator.clipboard.writeText($('#il').textContent);$('[data-a=copy]').textContent='Copied'}catch{$('[data-a=copy]').textContent='Select & copy'}},
+ admit(a){const id=a.dataset.id,w=wait.find(x=>x.id==id);if(!w)return;wait=wait.filter(x=>x.id!=id);guests.push(w);send({t:'admit',to:id});pushRoster()},
+ deny(a){const id=a.dataset.id;wait=wait.filter(x=>x.id!=id);send({t:'deny',to:id});renderWait()},
+ hostmute(a){
+  const id=a.dataset.id,g=guests.find(x=>x.id==id);if(!g)return;
+  const muted=!hostMutedGuests[id];hostMutedGuests[id]=muted;
+  if(auds[id])auds[id].muted=muted;
+  if(muted&&pst[id])pst[id].mic=false;
+  send({t:'hostmute',to:id,muted});
+  renderRoster();renderHealth();
+  addSysMsg((muted?'Muted ':'Unmuted ')+g.name+'.');
+ },
+ muteall(){
+  if(!guests.length)return;
+  guests.forEach(g=>{
+   hostMutedGuests[g.id]=true;
+   if(auds[g.id])auds[g.id].muted=true;
+   if(pst[g.id])pst[g.id].mic=false;
+   send({t:'hostmute',to:g.id,muted:true});
+  });
+  renderRoster();renderHealth();
+  addSysMsg('Muted all participants.');
+ },
+ kick(a){
+  const id=a.dataset.id,g=guests.find(x=>x.id==id);if(!g)return;
+  guests=guests.filter(x=>x.id!=id);
+  pcs[id]?.close();delete pcs[id];
+  calls[id]?.close();delete calls[id];auds[id]?.pause();delete auds[id];delete vids[id];delete pst[id];delete hostMutedGuests[id];
+  send({t:'kick',to:id});
+  pushRoster();
+  addSysMsg(g.name+' was removed from the room.');
+ },
+ start(){
+  inRoom=true;setupRoom();show('room');pushRoster();
+  if(ytMode){createYTPlayer(ytVideoId,true,activeTitle)}
+  else if(syncLinkMode&&activeDirectUrl){send({t:'urlload',directUrl:activeDirectUrl,title:activeTitle});V.play().catch(()=>{})}
+  else{
+   pendingStreamConnect=true;
+   V.play().catch(()=>{});
+   if(V.readyState>=3&&S&&S.getTracks().length){pendingStreamConnect=false;guests.forEach(g=>connect(g.id))}
+  }
+  clearInterval(tick);tick=setInterval(broadcastState,700);
+ },
+ pp(){if(me.role=='host'){if(file&&file.screen){flash('Control playback in the shared tab');return}mediaPaused()?mediaPlay():mediaPause()}},
+ screen(){shareScreen()},
+ ytshare(){const id=ytVideoId||(file&&file.videoId);if(id)window.open('https://www.youtube.com/watch?v='+id,'_blank','noopener');shareScreen()},
+ mute(){V.muted=!V.muted;$('#mu').textContent=V.muted?'🔇':'🔊'},
+ tab(a){const k=a.dataset.k;$$tabs(k)},
+ hcb(){$$tabs('health')},
+ say(){const i=$('#ci'),t=i.value.trim();if(!t)return;const m={t:'chat',name:me.name,text:t};send(m);addChat(m);i.value=''},
+ react(a){send({t:'react',e:a.dataset.e});float(a.dataset.e)},
+ jgo(){const code=$('#jcode').value.trim().toUpperCase(),n=$('#jname').value.trim();
+  if(!code||!n){$('#jmsg').textContent='Enter the room code and your name.';return}
+  me.name=n;open(code);send({t:'req',name:n});$('#jmsg').textContent='Request sent — waiting for the host to admit you…';
+  clearTimeout(offT);offT=setTimeout(()=>{$('#jmsg').textContent='No host responded. Check the code, and keep the host\'s tab open in this browser.'},8000)},
+ leave(){leave()},
+ rl(){Object.keys(fl).forEach(k=>delete fl[k]);stageMoved=false;$('#stage').removeAttribute('style');lastTileKey='';renderRoster();if(isFs()){fl.stage={x:0,y:0,w:innerWidth,h:innerHeight};applyFloats()}},
+ url(){loadVideoUrl($('#vu').value,null,false)},
+ url2(){loadVideoUrl($('#vu2').value,$('#chgmsg'),true)},
+ mic(){tog('audio')},cam(){tog('video')},jcam(){tog('video')},jmic(){tog('audio')},
+ back10(){skip(-10)},fwd10(){skip(10)},
+ async fs(){
+  const fsw=$('#fsw');
+  if(document.fullscreenElement===fsw){await Promise.race([document.exitFullscreen().catch(()=>{}),new Promise(r=>setTimeout(r,250))]);if(!document.fullscreenElement)exitFsMode();return}
+  if(fsw.classList.contains('fs-on')){exitFsMode();return}
+  if(fsw.requestFullscreen){
+   try{
+    await Promise.race([fsw.requestFullscreen(),new Promise(r=>setTimeout(r,250))]);
+    if(document.fullscreenElement===fsw)return;
+   }catch(e){}
+  }
+  fsw.classList.add('fs-on');
+  enterFsMode();
+ }
+};
+function $$tabs(k){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.k==k));$('#chat').hidden=k!='chat';$('#healthp').hidden=k!='health'}
+
+/* Fullscreen 5s inactivity auto-hide & click-to-reveal (member video tiles remain permanently visible) */
+let fsHideTimer=null;
+const isFs=()=>document.fullscreenElement==$('#fsw')||$('#fsw').classList.contains('fs-on');
+function clearFsHideTimer(){clearTimeout(fsHideTimer);fsHideTimer=null}
+function hideFsControls(){if(isFs())$('#fsw').classList.add('ui-hidden')}
+function revealFsControls(){
+ const fsw=$('#fsw');
+ fsw.classList.remove('ui-hidden');
+ clearFsHideTimer();
+ if(isFs())fsHideTimer=setTimeout(hideFsControls,5000);
+}
+function resetFsTimerIfVisible(){
+ if(isFs()&&!$('#fsw').classList.contains('ui-hidden')){
+  clearFsHideTimer();
+  fsHideTimer=setTimeout(hideFsControls,5000);
+ }
+}
+
+document.addEventListener('click',e=>{
+ const a=e.target.closest('[data-a]');
+ if(a){
+  act[a.dataset.a]?.(a);
+  if(isFs()&&a.dataset.a!=='fs')resetFsTimerIfVisible();
+ }
+});
+
+$('#fsw').addEventListener('click',e=>{
+ if(!isFs()||justDragged)return;
+ const fsw=$('#fsw');
+ if(fsw.classList.contains('ui-hidden')){
+  /* Reveal controls when clicking on the video stage area (excluding member tiles & buttons) */
+  if(e.target.closest('#stage')&&!e.target.closest('.ctl, .tile, .mv, .rh, button, input')){
+   revealFsControls();
+  }
+  return;
+ }
+ /* Controls are visible: reset the 5-second timer on interaction with controls, seek bar, tiles, or stage */
+ if(e.target.closest('.ctl, #seek, .tile, .mv, button, #stage')){
+  resetFsTimerIfVisible();
+ }
+});
+
+$('#ci').addEventListener('keydown',e=>e.key=='Enter'&&act.say());
+$('#vu').addEventListener('keydown',e=>e.key=='Enter'&&act.url());
+$('#vu2').addEventListener('keydown',e=>e.key=='Enter'&&act.url2());
+$('#chgModal').addEventListener('click',e=>{if(e.target===$('#chgModal'))act.closechg()});
+document.addEventListener('click',()=>{Object.values(auds).forEach(a=>{if(a.paused&&a.srcObject)a.play().catch(()=>{})});if(me.role==='guest'&&syncLinkMode&&lastHostSt&&!lastHostSt.paused&&V.paused)V.play().catch(()=>{})});
+$('#ytbox').addEventListener('click',e=>{
+ if(e.target.id==='ytguard'){
+  if(me.role==='guest'&&ytMode&&lastHostSt&&!lastHostSt.paused&&ytPlayer&&ytReady){ytPlayer.playVideo();syncYouTube(lastHostSt)}
+  if(isFs())revealFsControls();
+ }
+});
+$('#jname').addEventListener('input',e=>$('#pav').textContent=(e.target.value.trim().slice(0,2)||'?').toUpperCase());
+$('#fi').onchange=e=>{const f=e.target.files[0];if(!f)return;file=f;fileErr=null;fileWarn=null;syncLinkMode=false;corsTainted=false;activeDirectUrl='';
+ if(/\.(avi|wmv|flv)$/i.test(f.name)){const msg=f.name+' uses a container most browsers cannot play. Choose an MP4 (H.264 + AAC) or WebM (VP9 + Opus) file.';fileErr=msg;renderFile();if(inRoom){$('#chgmsg').textContent=msg;$('#chgmsg').hidden=false}return}
+ $('#chgModal').hidden=true;
+ destroyYT();
+ Object.values(pcs).forEach(p=>p.close());pcs={};S=null;
+ if(V.src&&V.src.startsWith('blob:'))URL.revokeObjectURL(V.src);
+ V.removeAttribute('crossorigin');V.srcObject=null;V.src=URL.createObjectURL(f);V.muted=false;V.load();
+ activeTitle=f.name.replace(/\.[^.]+$/,'').replace(/[._]+/g,' ');
+ renderFile();
+ if(inRoom){
+  $('#rtitle').textContent='Movie Night · '+activeTitle;
+  $('#badge').textContent='HOST STREAM · Switching video…';
+  pendingStreamConnect=true;
+  send({t:'videometa',mode:'loading',title:activeTitle});
+ }
+ e.target.value=''};
+$('#seek').onclick=e=>{const d=mediaDuration();if(me.role!='host'||!d)return;const r=e.currentTarget.getBoundingClientRect();mediaSeek((e.clientX-r.left)/r.width*d);broadcastState();resetFsTimerIfVisible()};
+addEventListener('beforeunload',()=>{if(bc&&me.role)send({t:me.role=='host'?'hostbye':'bye'})});
+const fl={},DIRS=['n','s','e','w','ne','nw','se','sw'];
+let stageMoved=false,topTileZ=20,justDragged=false;
+const frect=el=>{const r=el.getBoundingClientRect();return{x:r.left,y:r.top,w:r.width,h:r.height}};
+function clampBox(o,minW,minH){
+ const vw=Math.max(minW,innerWidth||1280),vh=Math.max(minH,innerHeight||720);
+ const w=Math.min(vw,Math.max(minW,o.w)),h=Math.min(vh,Math.max(minH,o.h));
+ const x=Math.min(vw-40,Math.max(40-w,o.x)),y=Math.min(vh-40,Math.max(0,o.y));
+ return{x,y,w,h};
+}
+function place(el,o,z){Object.assign(el.style,{position:'fixed',left:o.x+'px',top:o.y+'px',width:o.w+'px',height:o.h+'px',flex:'none',aspectRatio:'auto',margin:'0',zIndex:z||5})}
+function addH(el,key){if(el.querySelector(':scope>.rh'))return;DIRS.forEach(d=>{const h=document.createElement('i');h.className='rh '+d;h.onpointerdown=e=>resize(e,el,key,d);el.append(h)})}
+function resize(e,el,key,d){
+ e.preventDefault();e.stopPropagation();if(!fl[key])return;resetFsTimerIfVisible();
+ const o={...fl[key]},sx=e.clientX,sy=e.clientY,g=e.currentTarget,M=key=='stage'?[240,135]:[96,64];
+ const z=key=='stage'?5:(++topTileZ);
+ if(key=='stage')stageMoved=true;
+ $('#fsw').classList.add('is-dragging');
+ g.setPointerCapture(e.pointerId);
+ g.onpointermove=ev=>{
+  resetFsTimerIfVisible();
+  const dx=ev.clientX-sx,dy=ev.clientY-sy,n={...o};
+  if(d.includes('e'))n.w=Math.min(innerWidth-o.x,Math.max(M[0],o.w+dx));
+  if(d.includes('s'))n.h=Math.min(innerHeight-o.y,Math.max(M[1],o.h+dy));
+  if(d.includes('w')){const nw=Math.max(M[0],o.w-dx);const nx=o.x+o.w-nw;if(nx<0){n.x=0;n.w=Math.max(M[0],o.x+o.w)}else{n.x=nx;n.w=nw}}
+  if(d.includes('n')){const nh=Math.max(M[1],o.h-dy);const ny=o.y+o.h-nh;if(ny<0){n.y=0;n.h=Math.max(M[1],o.y+o.h)}else{n.y=ny;n.h=nh}}
+  fl[key]=n;place(el,n,z);
+ };
+ g.onpointerup=()=>{g.onpointermove=g.onpointerup=null;$('#fsw').classList.remove('is-dragging');resetFsTimerIfVisible()};
+}
+function drag(e,el,key,threshold){
+ if(e.button||!fl[key])return;
+ e.stopPropagation();
+ resetFsTimerIfVisible();
+ const o={...fl[key]},sx=e.clientX,sy=e.clientY,g=e.currentTarget,z=key=='stage'?5:(++topTileZ);
+ let started=!threshold;
+ if(started){
+  if(key=='stage')stageMoved=true;
+  $('#fsw').classList.add('is-dragging');
+  place(el,o,z);
+ }
+ g.setPointerCapture(e.pointerId);
+ g.onpointermove=ev=>{
+  const dx=ev.clientX-sx,dy=ev.clientY-sy;
+  if(!started){
+   if(Math.hypot(dx,dy)<threshold)return;
+   started=true;
+   if(key=='stage')stageMoved=true;
+   $('#fsw').classList.add('is-dragging');
+  }
+  resetFsTimerIfVisible();
+  const n={...o,x:Math.min(innerWidth-40,Math.max(40-o.w,o.x+dx)),y:Math.min(innerHeight-40,Math.max(0,o.y+dy))};
+  fl[key]=n;place(el,n,z);
+ };
+ g.onpointerup=()=>{
+  g.onpointermove=g.onpointerup=null;
+  $('#fsw').classList.remove('is-dragging');
+  if(started&&threshold){justDragged=true;setTimeout(()=>justDragged=false,50)}
+  resetFsTimerIfVisible();
+ };
+}
+function applyFloats(){
+ const on=isFs();if(!on)return;
+ const vw=innerWidth||1280,vh=innerHeight||720;
+ if(!fl.stage||!stageMoved)fl.stage={x:0,y:0,w:vw,h:vh};
+ else fl.stage=clampBox(fl.stage,240,135);
+ place($('#stage'),fl.stage,5);addH($('#stage'),'stage');
+ const tiles=[...document.querySelectorAll('#tiles .tile')];
+ const w=188,h=112,gap=12;
+ tiles.forEach((t,i)=>{
+  const id=t.dataset.id;
+  if(!fl[id]){
+   const cols=Math.max(1,Math.floor((vw-24)/(w+gap)));
+   const col=i%cols,row=Math.floor(i/cols);
+   fl[id]={x:Math.max(12,vw-(col+1)*(w+gap)),y:Math.max(12,vh-195-row*(h+gap)),w,h};
+  }else{
+   fl[id]=clampBox(fl[id],96,64);
+  }
+  const z=Math.max(20,parseInt(t.style.zIndex||20,10)||20);
+  place(t,fl[id],z);t.classList.add('flt');addH(t,id);
+  t.onpointerdown=e=>{if(!e.target.classList.contains('rh'))drag(e,t,id,0)};
+ });
+}
+$('#mvb').onpointerdown=e=>drag(e,$('#stage'),'stage',0);
+$('#stage').addEventListener('pointerdown',e=>{
+ if(!isFs())return;
+ if(e.target.closest('.ctl, .mv, .rh, button, input, .tile'))return;
+ drag(e,$('#stage'),'stage',6);
+});
+$('#tiles').addEventListener('dblclick',e=>{if(!isFs())return;const t=e.target.closest('.tile');if(!t)return;const id=t.dataset.id;
+ delete fl[id];applyFloats();resetFsTimerIfVisible()});
+function syncFsLayout(){if(isFs())applyFloats()}
+window.addEventListener('resize',syncFsLayout);
+function enterFsMode(){
+ const t=$('#tiles'),fsw=$('#fsw');
+ if(fsw.dataset.fsActive==='1'){applyFloats();return}
+ fsw.dataset.fsActive='1';
+ stageMoved=false;
+ $('#strip').append(t);t.classList.add('fs');
+ revealFsControls();
+ applyFloats();
+ requestAnimationFrame(applyFloats);
+ setTimeout(applyFloats,150);
+ setTimeout(applyFloats,350);
+}
+function exitFsMode(){
+ const t=$('#tiles'),fsw=$('#fsw');
+ clearFsHideTimer();
+ delete fsw.dataset.fsActive;
+ fsw.classList.remove('ui-hidden','is-dragging','fs-on');
+ stageMoved=false;delete fl.stage;
+ $('#wt').after(t);t.classList.remove('fs');
+ document.querySelectorAll('#tiles .tile').forEach(tile=>{tile.classList.remove('flt');tile.removeAttribute('style')});
+ $('#stage').removeAttribute('style');renderRoster();
+}
+document.addEventListener('fullscreenchange',()=>{
+ const f=document.fullscreenElement==$('#fsw');
+ if(f){$('#fsw').classList.remove('fs-on');enterFsMode()}
+ else if(!$('#fsw').classList.contains('fs-on')){exitFsMode()}
+});
+document.addEventListener('keydown',e=>{
+ if(e.key=='Escape'&&!$('#chgModal').hidden){act.closechg();return}
+ if(e.key=='Escape'&&$('#fsw').classList.contains('fs-on')&&!document.fullscreenElement){exitFsMode();return}
+ if(!inRoom||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+ if(e.key=='ArrowRight'){e.preventDefault();skip(10);resetFsTimerIfVisible()}else if(e.key=='ArrowLeft'){e.preventDefault();skip(-10);resetFsTimerIfVisible()}
+ else if(e.key==' '&&e.target.tagName!='BUTTON'){e.preventDefault();act.pp();resetFsTimerIfVisible()}});
+if(!/^https?:$/.test(location.protocol)||location.origin==='null'){$('#origwarn').hidden=false}
+if(/^#KINO-/i.test(location.hash))goJoin(location.hash.slice(1).toUpperCase());
+</script></body></html>
